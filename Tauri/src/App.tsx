@@ -1,52 +1,102 @@
-﻿import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import { invoke } from "@tauri-apps/api/core";
-import "./App.css";
-
-function App() {
-
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
-
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
-  }
-
-  return (
-    <main className="container">
-          <h1>Welcome to VectorEngine</h1>
-
-      <div className="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
-
-      <form
-        className="row"
-        onSubmit={(e) => {
-          e.preventDefault();
-          greet();
-        }}
-      >
-        <input
-          id="greet-input"
-          onChange={(e) => setName(e.currentTarget.value)}
-          placeholder="Enter a name..."
-        />
-        <button type="submit">Greet</button>
-      </form>
-      <p>{greetMsg}</p>
-    </main>
-  );
+import { AnimatePresence } from "framer-motion";
+import { useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import Gallery from "./screens/Gallery";
+import Editor from "./screens/Editor";
+function AnimatedRoutes() {
+    const location = useLocation();
+    return (
+        <AnimatePresence mode="wait">
+            <Routes location={location} key={location.pathname}>
+                <Route path="/" element={<Gallery />} />
+                <Route path="/editor/:id" element={<Editor />} />
+            </Routes>
+        </AnimatePresence>
+    );
 }
-
-export default App;
+function App() {
+    return (
+        <BrowserRouter>
+            <div
+            style
+            =
+            {
+                {
+                    minHeight
+                        : "100vh"
+                    ,
+                    background
+                        : "grey"
+                    ,
+                    color
+                        : "white"
+                }
+            }
+>
+            {/* Header */
+            }
+            <nav
+                style
+                =
+                {
+                    {
+                        padding
+                            : "15px"
+                        ,
+                        borderBottom
+                            : "1px solid gray"
+                        ,
+                        display
+                            : "flex"
+                        ,
+                        gap
+                            : "20px"
+                    }
+                }
+            ><Link
+                to
+                ="/"
+                style
+                =
+                {
+                    {
+                        color
+                            : "white"
+                        ,
+                        textDecoration
+                            : "none"
+                    }
+                }
+            >
+                    Галерея
+                </Link
+                >
+                <Link
+                    to
+                    ="/editor/new"
+                    style
+                    =
+                    {
+                        {
+                            color
+                                : "white"
+                            ,
+                            textDecoration
+                                : "none"
+                        }
+                    }
+                >
+                    Создать
+                </Link
+                >
+            </nav
+            >
+            <AnimatedRoutes />
+        </div
+        >
+</BrowserRouter
+        >
+);
+}
+export default App
+    ;
