@@ -1,21 +1,48 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+
 type Project = {
     id: number;
     name: string;
     date: string;
 };
+
 export default function Gallery() {
-    const [projects, setProjects] = useState<Project[]>([]);
+    const navigate = useNavigate();
+
+    const [projects, setProjects] = useState<Project[]>(() => {
+        const saved = localStorage.getItem("projects");
+
+        if (saved) {
+            return JSON.parse(saved);
+        }
+
+        return [];
+    });
+
+    useEffect(() => {
+        localStorage.setItem(
+            "projects",
+            JSON.stringify(projects)
+        );
+    }, [projects]);
+
     const addProject = () => {
         const newProject: Project = {
             id: Date.now(),
             name: "Новый проект",
             date: new Date().toLocaleDateString()
         };
-        setProjects([...projects, newProject]);
+
+        setProjects(prev => [
+            ...prev,
+            newProject
+        ]);
+
+        navigate(`/editor/${newProject.id}`);
     };
+
     return (
         <motion.div
             initial={{ opacity: 0 }}
@@ -24,6 +51,7 @@ export default function Gallery() {
             style={{ padding: "20px" }}
         >
             <h1>Галерея проектов</h1>
+
             <button
                 onClick={addProject}
                 style={{
@@ -35,6 +63,7 @@ export default function Gallery() {
             >
                 Создать проект
             </button>
+
             <div
                 style={{
                     display: "grid",
@@ -42,10 +71,10 @@ export default function Gallery() {
                     gap: "20px"
                 }}
             >
-                {projects.map((p) => (
+                {projects.map(project => (
                     <Link
-                        key={p.id}
-                        to={`/editor/${p.id}`}
+                        key={project.id}
+                        to={`/editor/${project.id}`}
                         style={{
                             textDecoration: "none",
                             color: "white"
@@ -60,9 +89,11 @@ export default function Gallery() {
                                 background: "#1e293b"
                             }}
                         >
-                            <h3>{p.name}</h3>
-                            <p>ID: {p.id}</p>
-                            <p>{p.date}</p>
+                            <h3>{project.name}</h3>
+
+                            <p>ID: {project.id}</p>
+
+                            <p>{project.date}</p>
                         </motion.div>
                     </Link>
                 ))}
