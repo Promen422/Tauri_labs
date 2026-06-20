@@ -1,4 +1,4 @@
-import { Shape } from "./shape";
+import { Shape } from "./Shape";
 import type { Bounds } from "./types";
 import type { RasterRenderer } from "../raster/RasterRenderer";
 
